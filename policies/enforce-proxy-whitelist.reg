@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Enforces a loopback sinkhole proxy (127.0.0.1:9) while allowing only whitelisted domains
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings]
+"ProxyEnable"=dword:00000001
+"ProxyServer"="127.0.0.1:9"
+"ProxyOverride"="localhost;127.0.0.1;*.internal.local;portal.example.org;<local>"
+
+; Prevent users from modifying proxy settings via Internet Options UI
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Control Panel]
+"Proxy"=dword:00000001
+
+; Disable Microsoft Edge DevTools and Guest Mode
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"DeveloperToolsAvailability"=dword:00000002
+"BrowserGuestModeEnabled"=dword:00000000
+"TranslateEnabled"=dword:00000000
