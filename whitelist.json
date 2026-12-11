@@ -1,0 +1,15 @@
+{
+  "proxy_sink": "127.0.0.1:9",
+  "allowed_domains": [
+    "localhost",
+    "127.0.0.1",
+    "*.internal.local",
+    "portal.example.org",
+    "<local>"
+  ],
+  "lockdown_flags": {
+    "disable_devtools": true,
+    "disable_guest_mode": true,
+    "disable_translate": true
+  }
+}
